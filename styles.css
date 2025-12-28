@@ -1,0 +1,508 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000;
+    --secondary-color: #333333;
+    --accent-color: #666666;
+    --warning-color: #000000;
+    --danger-color: #000000;
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --text-tertiary: #999999;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #000000;
+    --border-color: #e5e5e5;
+    --border-dark: #333333;
+    --shadow-light: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.15);
+    --border-radius: 12px;
+    --border-radius-large: 24px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-tertiary: #999999;
+    --bg-primary: #000000;
+    --bg-secondary: #111111;
+    --bg-tertiary: #ffffff;
+    --border-color: #333333;
+    --border-dark: #666666;
+    --shadow-light: 0 4px 20px rgba(255, 255, 255, 0.05);
+    --shadow-medium: 0 8px 30px rgba(255, 255, 255, 0.08);
+    --shadow-heavy: 0 20px 60px rgba(255, 255, 255, 0.1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    min-height: 100vh;
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    margin-bottom: 4rem;
+    padding: 2rem 0;
+}
+
+.logo h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: var(--text-tertiary);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* Modern Card Base */
+.modern-card {
+    background: var(--bg-primary);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+}
+
+.modern-card:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+}
+
+/* Warning Card */
+.warning-card {
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-large);
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-light);
+    padding: 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    transition: var(--transition);
+}
+
+.warning-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.warning-text {
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Main Interface */
+.main-interface {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* Voice Section */
+.voice-section {
+    text-align: center;
+}
+
+.talk-button {
+    background: var(--bg-tertiary);
+    border: 2px solid var(--bg-tertiary);
+    border-radius: var(--border-radius-large);
+    padding: 2rem 4rem;
+    color: var(--bg-primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 auto;
+    box-shadow: var(--shadow-medium);
+    letter-spacing: -0.01em;
+}
+
+.talk-button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-heavy);
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.talk-button:active {
+    transform: translateY(-1px);
+}
+
+.talk-button.listening {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border-color: var(--border-dark);
+    animation: pulse 2s infinite;
+}
+
+.mic-icon {
+    font-size: 1.8rem;
+}
+
+/* Listening Indicator */
+.listening-indicator {
+    margin-top: 2rem;
+    color: var(--text-secondary);
+}
+
+.pulse-animation {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    margin: 0 auto 1.5rem;
+    animation: modernPulse 1.5s infinite;
+}
+
+@keyframes modernPulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.02);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Camera Section */
+.camera-section {
+    text-align: center;
+}
+
+.camera-button {
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 1.5rem 3rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 auto;
+    box-shadow: var(--shadow-light);
+}
+
+.camera-button:hover {
+    background: var(--bg-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--border-dark);
+}
+
+.camera-icon {
+    font-size: 1.4rem;
+}
+
+.camera-container {
+    background: var(--bg-primary);
+    border-radius: var(--border-radius-large);
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-medium);
+    padding: 2rem;
+    margin-top: 2rem;
+    position: relative;
+}
+
+#cameraVideo {
+    width: 100%;
+    max-width: 400px;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.capture-button {
+    background: var(--bg-tertiary);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 1rem 2rem;
+    color: var(--bg-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-right: 1rem;
+}
+
+.capture-button:hover {
+    background: var(--secondary-color);
+    transform: translateY(-1px);
+}
+
+.close-camera-button {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: var(--bg-tertiary);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: var(--bg-primary);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-camera-button:hover {
+    background: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+/* Response Section */
+.response-section {
+    margin-top: 3rem;
+}
+
+.response-card {
+    background: var(--bg-primary);
+    border-radius: var(--border-radius-large);
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-medium);
+    padding: 3rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    transition: var(--transition);
+}
+
+.response-card:hover {
+    box-shadow: var(--shadow-heavy);
+}
+
+.medic-avatar {
+    font-size: 3rem;
+    flex-shrink: 0;
+    background: var(--bg-secondary);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border-color);
+}
+
+.response-content {
+    flex: 1;
+}
+
+#responseText {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.play-audio-button {
+    background: var(--bg-tertiary);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 1rem 2rem;
+    color: var(--bg-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+}
+
+.play-audio-button:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.audio-icon {
+    font-size: 1.2rem;
+}
+
+/* Language Indicator */
+.language-indicator {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--text-tertiary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 2px solid var(--border-color);
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 2rem 1rem;
+    }
+    
+    .hero {
+        margin-bottom: 3rem;
+    }
+    
+    .logo h1 {
+        font-size: 3rem;
+    }
+    
+    .subtitle {
+        font-size: 1.25rem;
+    }
+    
+    .talk-button {
+        padding: 1.5rem 2.5rem;
+        font-size: 1.1rem;
+    }
+    
+    .response-card {
+        padding: 2rem;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .medic-avatar {
+        align-self: center;
+        margin-bottom: 1rem;
+    }
+    
+    .warning-card {
+        padding: 1.5rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .main-interface {
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem 1rem;
+    }
+    
+    .logo h1 {
+        font-size: 2.5rem;
+    }
+    
+    .talk-button {
+        padding: 1.25rem 2rem;
+        font-size: 1rem;
+    }
+    
+    .camera-button {
+        padding: 1rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .response-card {
+        padding: 1.5rem;
+    }
+    
+    #responseText {
+        font-size: 1.1rem;
+    }
+}

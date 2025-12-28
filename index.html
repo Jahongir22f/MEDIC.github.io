@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDIC - AI Wellness Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="logo">
+                <h1>MEDIC</h1>
+            </div>
+            <p class="subtitle">AI Wellness Assistant</p>
+            <p class="description">Modern voice-powered health companion with intelligent multilingual support</p>
+        </header>
+
+        <!-- Warning Section -->
+        <div class="warning-card">
+            <div class="warning-icon">⚠</div>
+            <div class="warning-text">
+                <strong>Medical Disclaimer:</strong> MEDIC does not provide medical diagnosis or treatment. 
+                This assistant is for educational and wellness support only. Always consult a qualified healthcare professional.
+            </div>
+        </div>
+
+        <!-- Main Interface -->
+        <main class="main-interface">
+            <!-- Voice Interface -->
+            <div class="voice-section">
+                <button id="talkButton" class="talk-button">
+                    <span class="mic-icon">●</span>
+                    <span class="button-text">Talk to MEDIC</span>
+                </button>
+                <div id="listeningIndicator" class="listening-indicator hidden">
+                    <div class="pulse-animation"></div>
+                    <p>Listening to your voice...</p>
+                </div>
+            </div>
+
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <button id="cameraButton" class="camera-button">
+                    <span class="camera-icon">◉</span>
+                    <span class="button-text">Show Area of Concern</span>
+                </button>
+                <div id="cameraContainer" class="camera-container hidden">
+                    <video id="cameraVideo" autoplay playsinline></video>
+                    <button id="captureButton" class="capture-button">Capture Image</button>
+                    <button id="closeCameraButton" class="close-camera-button">×</button>
+                </div>
+            </div>
+
+            <!-- Response Section -->
+            <div id="responseSection" class="response-section hidden">
+                <div class="response-card">
+                    <div class="medic-avatar">AI</div>
+                    <div class="response-content">
+                        <p id="responseText"></p>
+                        <button id="playAudioButton" class="play-audio-button hidden">
+                            <span class="audio-icon">♪</span>
+                            Play Audio Response
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language Indicator -->
+            <div class="language-indicator">
+                <span id="detectedLanguage">Language: Auto-detect</span>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 MEDIC AI Wellness Assistant — Educational purposes only</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
